@@ -112,16 +112,26 @@ client's page) and send them the link it shows. Links work once, for 7 days.
    npm run studio:create-admin
    ```
 
-2. The dashboard, on Vercel or Cloudflare Pages: root `backend/dashboard`,
-   build command `npm run build`, output `dist`, and the environment variable
-   `VITE_API_URL=https://lracdim-api.lracdim.workers.dev/api/studio` (it is
-   read at build time). It is a single-page app: route every path to
-   `index.html` (Vercel: a rewrite of `/(.*)` to `/index.html`; Cloudflare
-   Pages does this by default when there is no `404.html`).
+2. The dashboard is its own Cloudflare Worker serving static files
+   (`lracdim-dashboard`, config in `backend/dashboard/wrangler.jsonc`), live at
+   <https://lracdim-dashboard.lracdim.workers.dev>. Deploy it from its folder:
 
-3. Allow its origin: add it to `STUDIO_ORIGINS` in `worker/wrangler.jsonc`
-   (comma-separated, next to `http://localhost:5174`) and `npm run deploy`
-   again. Without it the browser blocks the dashboard's requests.
+   ```bash
+   cd backend/dashboard
+   npm run deploy      # build, then wrangler deploy (uses worker/'s wrangler)
+   ```
+
+   A production build without `VITE_API_URL` calls the live API
+   (`src/lib/api.ts`). Router paths serve `index.html`
+   (`not_found_handling: single-page-application`), and `public/_headers` sets
+   the CSP (only this origin and the API), `X-Frame-Options: DENY` and
+   `noindex`. Always run `wrangler` from this folder for the dashboard: from
+   `worker/` it would deploy the API instead.
+
+3. Its origin is allowed in `STUDIO_ORIGINS` in `worker/wrangler.jsonc`. A new
+   address (a custom domain such as dashboard.lracdimension.online) has to be
+   added there, then `npm run deploy` in `worker/`, or the browser blocks the
+   dashboard's requests.
 
 4. Check: sign in, open Settings (the data sources and your admin are listed),
    add a client website and see its first Signal check on its page.

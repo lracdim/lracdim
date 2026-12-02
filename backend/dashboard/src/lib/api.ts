@@ -5,9 +5,11 @@ import { session } from './session'
  * production VITE_API_URL is its full address
  * (https://lracdim-api.lracdim.workers.dev/api/studio); in development the
  * default '/api/studio' goes through Vite's proxy to the local Worker
- * (vite.config.ts), so no CORS setup is needed.
+ * (vite.config.ts), so no CORS setup is needed. A production build without
+ * VITE_API_URL uses the live Worker, so a plain `npm run build` deploys right.
  */
-const BASE = (import.meta.env.VITE_API_URL || '/api/studio').replace(/\/$/, '')
+const LIVE_API = 'https://lracdim-api.lracdim.workers.dev/api/studio'
+const BASE = (import.meta.env.VITE_API_URL || (import.meta.env.PROD ? LIVE_API : '/api/studio')).replace(/\/$/, '')
 
 export class ApiError extends Error {
   status: number

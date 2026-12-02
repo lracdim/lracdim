@@ -1,0 +1,17 @@
+{
+  // The studio dashboard, served by Cloudflare as static files (Workers static
+  // assets, which replaced Cloudflare Pages). No server code: the dashboard
+  // talks to the API Worker (lracdim-api, /api/studio).
+  // Deploy from this folder: `npm run deploy` (builds, then `wrangler deploy`).
+  // public/_headers (copied into dist) sets the CSP and other headers.
+  "$schema": "../../worker/node_modules/wrangler/config-schema.json",
+  "name": "lracdim-dashboard",
+  "compatibility_date": "2026-09-01",
+  "assets": {
+    "directory": "./dist",
+    // Router paths such as /admin/clients serve index.html.
+    "not_found_handling": "single-page-application"
+  },
+  "workers_dev": true,
+  "preview_urls": false
+}
