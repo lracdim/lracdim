@@ -6,6 +6,8 @@ export default [
     "points": [
       "Build and maintain the company WordPress website: service pages, a local SEO silo for Placer County cities, and 27 long-form SEO articles.",
       "Brought the site to WCAG 2.1 AA accessibility using Equalize Digital Accessibility Checker and custom PHP.",
+      "Built the Workplace Safety Challenge platform (safety.spadesecurityservices.com): guards report site hazards, managers verify them through a review queue and live map, and sites compete on a points leaderboard.",
+      "Built Verge Academy, a California compliance training platform for SB 553 workplace violence prevention, with employer accounts, single-use invite links, completion tracking and certificate verification.",
       "Built Argus, an AI chat assistant on the WordPress REST API with an NVIDIA-hosted model and conversation memory.",
       "Built Spade Academy, a learning management system with video progress tracking, quizzes and certificates (React, TypeScript, Express, PostgreSQL)."
     ]
