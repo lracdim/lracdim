@@ -98,9 +98,12 @@ document.querySelectorAll('[data-reel]').forEach((reel) => {
     countUp(panel);
     if (caption) {
       caption.textContent = tab.dataset.caption;
-      caption.style.animation = 'none';
-      void caption.offsetWidth;
-      caption.style.animation = '';
+      // Restart the caption's CSS animation through the Web Animations API:
+      // no forced layout, unlike the offsetWidth trick.
+      caption.getAnimations().forEach((a) => {
+        a.cancel();
+        a.play();
+      });
     }
     const bar = document.createElement('i');
     bar.className = 'reel__bar';

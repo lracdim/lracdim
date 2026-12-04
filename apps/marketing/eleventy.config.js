@@ -1,4 +1,5 @@
 import { syncContent } from './lib/content-sync.js';
+import { bundleCss } from './lib/css-bundle.js';
 
 export default function (eleventyConfig) {
   // The Git-backed CMS lives in /content at the repository root. Mirror it
@@ -25,6 +26,10 @@ export default function (eleventyConfig) {
 
   // Root favicon: search engines request /favicon.ico directly.
   eleventyConfig.addPassthroughCopy({ 'src/assets/img/brand/favicon.ico': 'favicon.ico' });
+
+  // Minified stylesheet bundles, rendered by src/assets-css-*.njk:
+  // {% cssBundle "main.css", "ui.css" %} → the files from src/assets/css, in order.
+  eleventyConfig.addShortcode('cssBundle', (...files) => bundleCss('src/assets/css', files));
 
   // Cloudflare Pages / Netlify platform files.
   eleventyConfig.addPassthroughCopy({ 'src/_headers': '_headers' });

@@ -1,0 +1,9 @@
+---
+permalink: /assets/css/site.css
+eleventyExcludeFromCollections: true
+layout: false
+---
+{#- The stylesheets every page loads, in cascade order, minified into one
+    render-blocking request (lib/css-bundle.js). Edit the source files in
+    assets/css; this bundle is rebuilt from them. -#}
+{% cssBundle "main.css", "studio.css", "ui.css", "redesign.css" %}

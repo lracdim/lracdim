@@ -205,7 +205,7 @@
         <div class="wpa__title type" style="{{ d(0.35) }}">Beyond Engineering.</div>
         <div class="blk blk--cover rise" style="{{ d(1) }}"><span class="blk__tag">Cover</span><i class="ln"></i><i class="ln ln--s"></i></div>
         <div class="blk blk--cols rise" style="{{ d(1.5) }}"><span class="blk__tag">Columns</span><i></i><i></i><i></i></div>
-        <div class="blk blk--btn rise x-sm" style="{{ d(2) }}"><span class="blk__tag">Buttons</span><em>Hire me</em></div>
+        <div class="blk blk--btn rise x-sm" style="{{ d(2) }}"><span class="blk__tag">Buttons</span><em>Book a Diagnostic</em></div>
         <span class="blk__add" style="{{ d(2.4) }}">+</span>
       </div>
       <div class="toast rise" style="{{ d(3.6) }}">{{ icon('check') }} Page updated <small>cache purged</small></div>
@@ -245,6 +245,7 @@
     <div class="reel__tabs" role="tablist" aria-label="What LRACDIMENSION builds">
       {%- for s in scenes %}
       <button type="button" role="tab" class="reel__tab" id="reel-tab-{{ s.id }}" data-scene="{{ s.id }}" data-caption="{{ s.caption }}"
+        aria-label="{{ s.label }}" title="{{ s.label }}"
         aria-selected="{{ 'true' if loop.first else 'false' }}" aria-controls="reel-panel" tabindex="{{ 0 if loop.first else -1 }}">{{ wpMark() if s.icon == 'wp' else icon(s.icon) }}<span>{{ s.label }}</span></button>
       {%- endfor %}
     </div>

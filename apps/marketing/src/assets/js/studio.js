@@ -32,12 +32,21 @@ if (toggle && drawer) {
   });
 }
 
-// Content stays visible without scripts. Animate only elements entering view.
-const entering = new IntersectionObserver(entries => entries.forEach(entry => {
-  if (!entry.isIntersecting) return;
-  if (!reduced.matches) entry.target.classList.add('is-entering');
-  entering.unobserve(entry.target);
-}), { threshold: .08 });
+// Content stays visible without scripts. Animate only elements that scroll
+// into view later: the observer's first callback reports what is already on
+// screen at load, and those are left as painted. Replaying them from 30 %
+// opacity re-painted the hero after first paint, which delays (and on slow
+// devices loses) the Largest Contentful Paint.
+let initialPass = true;
+const entering = new IntersectionObserver(entries => {
+  const animate = !initialPass && !reduced.matches;
+  initialPass = false;
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    if (animate) entry.target.classList.add('is-entering');
+    entering.unobserve(entry.target);
+  });
+}, { threshold: .08 });
 document.querySelectorAll('[data-enter]').forEach(el => entering.observe(el));
 // Preserve visibility of legacy service and process elements.
 document.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('is-in'));
@@ -69,8 +78,11 @@ let cycle = null, cycleVisible = false;
 const restartProgress = () => {
   if (!section) return;
   section.classList.remove('is-cycling');
-  void section.offsetWidth;
-  if (cycle) section.classList.add('is-cycling');
+  // Two frames later the removal has been rendered, so re-adding restarts the
+  // progress line without forcing a synchronous layout (offsetWidth did).
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (cycle) section.classList.add('is-cycling');
+  }));
 };
 const stopCycle = () => { clearInterval(cycle); cycle = null; section?.classList.remove('is-cycling'); };
 const startCycle = () => {

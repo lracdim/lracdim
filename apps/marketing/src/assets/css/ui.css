@@ -297,7 +297,7 @@
 }
 .rd-sys__n {
   font-size: 0.875rem;
-  color: var(--rd-fg-4);
+  color: var(--rd-fg-3); /* fg-4 measured 3.1:1 on the page background; fg-3 is about 5.6:1 (WCAG AA) */
   font-variant-numeric: tabular-nums;
 }
 .rd-sys__t {
