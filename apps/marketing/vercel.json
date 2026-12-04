@@ -66,6 +66,11 @@
       "permanent": true
     },
     {
+      "source": "/work/:slug(delta-one|bakerich|rankking|spade-handler|spade-inbox|paha|content-pipeline|eskwela){/}?",
+      "destination": "/work/",
+      "permanent": false
+    },
+    {
       "source": "/industries{/}?",
       "destination": "/services/#sectors",
       "permanent": true

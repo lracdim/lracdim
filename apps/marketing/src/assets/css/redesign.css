@@ -926,8 +926,10 @@ a.rd-chip:hover { border-color: var(--rd-line-2); color: var(--rd-fg); backgroun
 .portfolio-section > .text-link,
 .section-title + * + .text-link { display: flex; width: fit-content; margin: 2rem auto 0; }
 
-/* Print: the resume keeps a plain header */
+/* Print: the resume keeps a plain header. The fixed site header repeated on
+   every printed page over the text, so print drops the site chrome entirely. */
 @media print {
+  .rd-hdr, .rd-ftr, .rd-endcta, .skip-link { display: none !important; }
   .rd-phead { padding: 0 0 12pt; }
   .rd-phead::before, .rd-phead::after, .rd-badge, .rd-actions, .rd-back { display: none !important; }
   .rd-phead__in { justify-items: start; text-align: left; }

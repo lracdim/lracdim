@@ -1,4 +1,5 @@
 ---
+draft: true
 slug: delta-one
 name: Delta One Security
 org: Concept

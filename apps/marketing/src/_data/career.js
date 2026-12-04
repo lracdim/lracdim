@@ -4,9 +4,10 @@ export default [
     "title": "Freelance Full-Stack Web Developer",
     "company": "Spade Security Services · Rocklin, CA (Remote)",
     "points": [
-      "Built and maintained the WordPress website, service pages, and local SEO content.",
-      "Developed Argus, Spade Handler, and Spade Inbox.",
-      "Built an n8n pipeline connecting research, writing, SEO, and WordPress publishing."
+      "Build and maintain the company WordPress website: service pages, a local SEO silo for Placer County cities, and 27 long-form SEO articles.",
+      "Brought the site to WCAG 2.1 AA accessibility using Equalize Digital Accessibility Checker and custom PHP.",
+      "Built Argus, an AI chat assistant on the WordPress REST API with an NVIDIA-hosted model and conversation memory.",
+      "Built Spade Academy, a learning management system with video progress tracking, quizzes and certificates (React, TypeScript, Express, PostgreSQL)."
     ]
   },
   {

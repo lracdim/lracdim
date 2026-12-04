@@ -1,4 +1,5 @@
 ---
+draft: true
 slug: spade-handler
 name: Spade Handler
 org: Spade Security Services

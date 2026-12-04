@@ -1,4 +1,5 @@
 ---
+draft: true
 slug: spade-inbox
 name: Spade Inbox
 org: Spade Security Services

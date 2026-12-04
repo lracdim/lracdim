@@ -1,4 +1,5 @@
 ---
+draft: true
 slug: content-pipeline
 name: n8n blog automation pipeline
 org: Spade Security Services

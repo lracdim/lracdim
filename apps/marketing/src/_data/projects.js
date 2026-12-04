@@ -20,19 +20,12 @@ import { loadContent } from '../../lib/content-data.js';
    order the résumé presents them in; a project not listed sorts last. */
 const ORDER = [
   'spade-website',
+  'xtraviral',
   'argus',
-  'spade-handler',
-  'spade-inbox',
-  'content-pipeline',
   'spade-academy',
-  'rankking',
   'meridian',
-  'paha',
-  'eskwela',
   'st-clair',
-  'delta-one',
   'brewfest',
-  'bakerich',
   'lracdimension',
 ];
 

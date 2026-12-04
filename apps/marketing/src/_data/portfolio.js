@@ -10,12 +10,10 @@ const sizes = { spade: [1265, 648], meridian: [1265, 712], 'st-clair': [1265, 71
 const notes = {
   meridian: 'Portfolio demo, not a live medical transport operation. Any demo testimonials inside it are placeholders, not endorsements.',
   'st-clair': 'Independent redesign concept. It does not imply an official client relationship or a production booking system.',
-  'delta-one': 'Speculative cold-outreach pitch, not commissioned client work.',
-  rankking: 'The SaaS version at rankking.io is planned and is not presented as a launched product.',
   'spade-website': 'The screenshot shows the public website. Internal application screens are not publicly displayed.'
 };
-const groups = { 'spade-website': 'Websites', argus: 'Applications', 'spade-handler': 'Business Systems', 'spade-inbox': 'Business Systems', 'content-pipeline': 'Automation', 'spade-academy': 'Applications', rankking: 'Applications', meridian: 'Experiments', paha: 'Business Systems', eskwela: 'Experiments', 'st-clair': 'Websites', 'delta-one': 'Websites', brewfest: 'Applications', bakerich: 'Websites', lracdimension: 'Experiments' };
-const related = { 'spade-website': ['argus', 'content-pipeline', 'spade-handler'], argus: ['spade-website', 'spade-inbox'], 'spade-handler': ['content-pipeline', 'spade-inbox'], 'spade-inbox': ['spade-handler', 'argus'], 'content-pipeline': ['spade-handler', 'spade-website'], 'spade-academy': ['paha', 'spade-website'], rankking: ['spade-website', 'lracdimension'], meridian: ['st-clair', 'delta-one'], paha: ['spade-academy', 'brewfest'], eskwela: ['spade-academy', 'paha'], 'st-clair': ['meridian', 'delta-one'], 'delta-one': ['st-clair', 'spade-website'], brewfest: ['paha', 'bakerich'], bakerich: ['brewfest', 'argus'], lracdimension: ['rankking', 'spade-website'] };
+const groups = { 'spade-website': 'Websites', xtraviral: 'Websites', 'st-clair': 'Websites', argus: 'Applications', 'spade-academy': 'Applications', brewfest: 'Applications', meridian: 'Experiments', lracdimension: 'Experiments' };
+const related = { 'spade-website': ['argus', 'spade-academy'], xtraviral: ['spade-website', 'lracdimension'], argus: ['spade-website', 'spade-academy'], 'spade-academy': ['spade-website', 'argus'], meridian: ['st-clair', 'spade-academy'], 'st-clair': ['meridian', 'xtraviral'], brewfest: ['spade-academy', 'meridian'], lracdimension: ['xtraviral', 'spade-website'] };
 const kinds = { live: 'Application', internal: 'Internal tool', built: 'Application', demo: 'Portfolio demo', concept: 'Redesign concept', plugin: 'WordPress plugin' };
 
 export default projects
