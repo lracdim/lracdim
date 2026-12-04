@@ -4,7 +4,7 @@ name: Verge Academy
 org: Spade Security Services
 status: live
 kind: Client work
-category: Compliance training (LMS)
+category: Training website (LMS)
 role: Web developer
 url: https://verge-web.vercel.app
 summary: >-

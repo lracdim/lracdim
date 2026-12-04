@@ -29,6 +29,7 @@ const ORDER = [
   'meridian',
   'st-clair',
   'brewfest',
+  'jarviz',
   'lracdimension',
 ];
 

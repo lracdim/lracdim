@@ -2,18 +2,19 @@ import projects from './projects.js';
 
 // Presentation adapter for the case-study templates. projects.js stays the
 // single source of facts; this only maps fields, picks screenshots, and orders.
-const featureOrder = ['spade-website', 'meridian', 'st-clair'];
+// The first card spans the full width and the rest sit in pairs, so keep this list odd.
+const featureOrder = ['spade-website', 'verge', 'junksterz', 'meridian', 'st-clair'];
 // Real screenshots only. Projects without one render without an image.
-const images = { 'spade-website': 'spade', meridian: 'meridian', 'st-clair': 'st-clair' };
+const images = { 'spade-website': 'spade', meridian: 'meridian', 'st-clair': 'st-clair', verge: 'verge', junksterz: 'junksterz' };
 // Intrinsic pixel size of each screenshot, for width/height attributes.
-const sizes = { spade: [1265, 648], meridian: [1265, 712], 'st-clair': [1265, 712] };
+const sizes = { spade: [1265, 648], meridian: [1265, 712], 'st-clair': [1265, 712], verge: [1265, 712], junksterz: [1265, 712] };
 const notes = {
   meridian: 'Portfolio demo, not a live medical transport operation. Any demo testimonials inside it are placeholders, not endorsements.',
   'st-clair': 'Independent redesign concept. It does not imply an official client relationship or a production booking system.',
   'spade-website': 'The screenshot shows the public website. Internal application screens are not publicly displayed.'
 };
-const groups = { 'spade-website': 'Websites', xtraviral: 'Websites', junksterz: 'Websites', 'st-clair': 'Websites', argus: 'Applications', 'spade-academy': 'Applications', verge: 'Applications', brewfest: 'Applications', 'spade-safety': 'Business Systems', meridian: 'Experiments', lracdimension: 'Experiments' };
-const related = { 'spade-website': ['spade-safety', 'verge', 'argus'], 'spade-safety': ['verge', 'spade-website'], verge: ['spade-academy', 'spade-safety'], xtraviral: ['junksterz', 'lracdimension'], junksterz: ['xtraviral', 'st-clair'], argus: ['spade-website', 'spade-academy'], 'spade-academy': ['verge', 'argus'], meridian: ['st-clair', 'spade-academy'], 'st-clair': ['meridian', 'junksterz'], brewfest: ['spade-academy', 'meridian'], lracdimension: ['xtraviral', 'spade-website'] };
+const groups = { 'spade-website': 'Websites', xtraviral: 'Websites', junksterz: 'Websites', 'st-clair': 'Websites', argus: 'Applications', 'spade-academy': 'Applications', verge: 'Websites', brewfest: 'Applications', 'spade-safety': 'Business Systems', meridian: 'Experiments', jarviz: 'Experiments', lracdimension: 'Experiments' };
+const related = { 'spade-website': ['spade-safety', 'verge', 'argus'], 'spade-safety': ['verge', 'spade-website'], verge: ['spade-academy', 'spade-safety'], xtraviral: ['junksterz', 'lracdimension'], junksterz: ['xtraviral', 'st-clair'], argus: ['spade-website', 'spade-academy'], 'spade-academy': ['verge', 'argus'], meridian: ['st-clair', 'spade-academy'], 'st-clair': ['meridian', 'junksterz'], brewfest: ['spade-academy', 'meridian'], jarviz: ['argus', 'spade-safety'], lracdimension: ['xtraviral', 'spade-website'] };
 const kinds = { live: 'Application', internal: 'Internal tool', built: 'Application', demo: 'Portfolio demo', concept: 'Redesign concept', plugin: 'WordPress plugin' };
 
 export default projects
