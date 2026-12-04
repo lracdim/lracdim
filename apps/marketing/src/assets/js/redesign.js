@@ -83,7 +83,20 @@ document.querySelectorAll('[data-reel]').forEach((reel) => {
 
   const sync = () => reel.classList.toggle('is-running', playing && !hover && visible && !document.hidden);
 
-  const go = (i, focus = false) => {
+  const tablist = reel.querySelector('[role="tablist"]');
+  // Keep the active tab in view inside the tab strip only. scrollIntoView
+  // scrolled the whole page too: on load (go(0)) and on every auto-advance.
+  // Read layout in the next frame, after this change has been applied.
+  const reveal = (tab) => requestAnimationFrame(() => {
+    if (tablist.scrollWidth <= tablist.clientWidth) return;
+    const t = tab.getBoundingClientRect();
+    const l = tablist.getBoundingClientRect();
+    const dx = t.left < l.left ? t.left - l.left : t.right > l.right ? t.right - l.right : 0;
+    if (dx) tablist.scrollBy({ left: dx, behavior: reduced.matches ? 'auto' : 'smooth' });
+  });
+
+  // `initial`: the server already rendered the first scene and its caption.
+  const go = (i, focus = false, initial = false) => {
     active = (i + tabs.length) % tabs.length;
     tabs.forEach((t, k) => {
       const on = k === active;
@@ -92,11 +105,13 @@ document.querySelectorAll('[data-reel]').forEach((reel) => {
       t.querySelector('.reel__bar')?.remove();
     });
     const tab = tabs[active];
-    const tpl = reel.querySelector(`[data-scene-tpl="${tab.dataset.scene}"]`);
-    panel.replaceChildren(tpl.content.cloneNode(true));
+    if (!initial) {
+      const tpl = reel.querySelector(`[data-scene-tpl="${tab.dataset.scene}"]`);
+      panel.replaceChildren(tpl.content.cloneNode(true));
+    }
     panel.setAttribute('aria-labelledby', tab.id);
     countUp(panel);
-    if (caption) {
+    if (caption && !initial) {
       caption.textContent = tab.dataset.caption;
       // Restart the caption's CSS animation through the Web Animations API:
       // no forced layout, unlike the offsetWidth trick.
@@ -110,12 +125,12 @@ document.querySelectorAll('[data-reel]').forEach((reel) => {
     bar.style.animationDuration = `${SCENE_MS}ms`;
     bar.addEventListener('animationend', () => go(active + 1));
     tab.append(bar);
-    tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    if (focus) tab.focus();
+    if (!initial) reveal(tab);
+    if (focus) tab.focus({ preventScroll: true });
   };
 
   tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
-  reel.querySelector('[role="tablist"]').addEventListener('keydown', (e) => {
+  tablist.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight') go(active + 1, true);
     else if (e.key === 'ArrowLeft') go(active - 1, true);
     else return;
@@ -142,6 +157,6 @@ document.querySelectorAll('[data-reel]').forEach((reel) => {
     sync();
   });
 
-  go(0);
+  go(0, false, true);
   sync();
 });
