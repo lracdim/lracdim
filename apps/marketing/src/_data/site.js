@@ -45,6 +45,11 @@ export default {
   scanEndpoint: '',
   /* Google Analytics 4 measurement id (G-XXXXXXXXXX). Set LRACDIM_GA_ID on Vercel; empty means no tag is loaded. */
   gaId: process.env.LRACDIM_GA_ID || '',
+  /* Plerdy (heatmaps and session replay). Both values come from the snippet in Plerdy's dashboard:
+     _site_hash_code and _suid. They are public (they appear in every page), so they live here, not in a
+     secret. Empty means Plerdy is not loaded and the privacy notice does not mention it. */
+  plerdyHash: '9def9de8f710d30b363965a7580f8878',
+  plerdySuid: '84601',
   leadWebhook: '',
   /* Cloudflare Turnstile site key (public) for the Vector report form. Set LRACDIM_TURNSTILE_SITE_KEY on
      Vercel once the widget exists; empty means no widget is shown. The Worker's TURNSTILE_SECRET is the

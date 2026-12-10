@@ -5,7 +5,8 @@ permalink: /privacy/
 description: "What this site collects when you send an inquiry or request a Vector report, why, who processes it, how long it is kept, and how to have it deleted."
 ---
 {%- from "partials/rd-pagehead.njk" import pagehead -%}
-{%- call pagehead({ badge: 'Privacy', title: 'Privacy', accent: 'notice', sub: 'What this site keeps about you, why, and how to have it removed. Last updated 28 November 2026.' }) -%}{%- endcall %}
+{%- set updated = '10 December 2026' if site.plerdyHash else '28 November 2026' -%}
+{%- call pagehead({ badge: 'Privacy', title: 'Privacy', accent: 'notice', sub: 'What this site keeps about you, why, and how to have it removed. Last updated ' ~ updated ~ '.' }) -%}{%- endcall %}
 <article class="case-study shell post">
   <div class="prose">
     <p>This site is run by {{ site.owner }} ({{ site.name }}), {{ site.location }}. Questions and requests go to <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
@@ -19,6 +20,9 @@ description: "What this site collects when you send an inquiry or request a Vect
       {%- if site.gaId %}
       <li><strong>Analytics.</strong> Google Analytics records which pages are viewed, to see what is useful. It does not receive what you type into forms.</li>
       {%- endif %}
+      {%- if site.plerdyHash %}
+      <li><strong>Usability analytics.</strong> Plerdy records how pages are used (clicks, scrolling, mouse movement, and recordings of visits) to show where the design helps or gets in the way. It is not used to identify you or for advertising.</li>
+      {%- endif %}
     </ul>
     <p>Nothing is sold, and there is no newsletter. A report request sends one email: your report, with its PDF attached.</p>
 
@@ -29,6 +33,9 @@ description: "What this site collects when you send an inquiry or request a Vect
       <li><strong>Vercel</strong> hosts the website.</li>
       {%- if site.gaId %}
       <li><strong>Google</strong> provides the analytics.</li>
+      {%- endif %}
+      {%- if site.plerdyHash %}
+      <li><strong>Plerdy</strong> provides the heatmaps and visit recordings.</li>
       {%- endif %}
     </ul>
 
