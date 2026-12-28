@@ -19,7 +19,7 @@ description: "Diagnose where work breaks, design the operational system, build a
   <div class="shell">
     <ol class="proc">
       {% for step in process %}
-        <li class="proc__step" data-reveal data-reveal-delay="{{ loop.index0 * 80 }}">
+        <li class="proc__step" id="step-{{ loop.index0 | pad }}" data-reveal data-reveal-delay="{{ loop.index0 * 80 }}">
           <div class="proc__num">{{ loop.index0 | pad }}</div>
           <div class="proc__body">
             <h2 class="h2">{{ step.title }}</h2>

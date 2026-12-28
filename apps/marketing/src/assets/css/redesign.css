@@ -1200,6 +1200,14 @@ a.rd-card { color: inherit; }
 .rd-checks--sm li { align-items: flex-start; font-size: 0.95rem; line-height: 1.45; color: var(--rd-fg-2); }
 .rd-checks--sm .rd-icon { margin-top: 0.2rem; }
 .rd-step .rd-t-upper { margin-top: -0.6rem; }
+/* Homepage process cards open their step on /process/. They lift on hover like the linked cards around
+   them, and session recordings (Plerdy, Dec 2026) showed visitors clicking them and getting nothing. */
+.rd-step__link { color: inherit; text-decoration: none; }
+.rd-step__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.rd-step a:not(.rd-step__link) { position: relative; z-index: 2; }
+.rd-step__link:focus-visible { outline: none; }
+.rd-step:has(.rd-step__link:focus-visible) { outline: 2px solid var(--rd-signal); outline-offset: 3px; }
+.proc__step[id] { scroll-margin-top: 6rem; }
 
 /* contact card in the closing section */
 .rd-contact { align-content: start; }
